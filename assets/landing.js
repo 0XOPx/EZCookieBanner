@@ -17,7 +17,7 @@ function showToast(message) {
 }
 
 function validWebsiteName(value) {
-  return /^[\p{L}\p{N}._-]{1,120}$/u.test(value.trim());
+  return value.trim().length > 0 && value.trim().length <= 120 && !/[\u0000-\u001f\u007f]/.test(value.trim());
 }
 
 function currentConfig() {
