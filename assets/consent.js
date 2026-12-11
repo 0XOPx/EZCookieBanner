@@ -56,15 +56,19 @@ export function saveConsent(consent) {
   }
 }
 
-export function postConsentToParent(consent) {
-  if (window.parent === window) return;
-  let targetOrigin = "";
+export function getParentOrigin() {
+  if (window.parent === window) return "";
   try {
     const referrer = document.referrer ? new URL(document.referrer) : null;
-    if (referrer && (referrer.protocol === "https:" || referrer.protocol === "http:")) targetOrigin = referrer.origin;
+    if (referrer && (referrer.protocol === "https:" || referrer.protocol === "http:")) return referrer.origin;
   } catch {
-    targetOrigin = "";
+    return "";
   }
+  return "";
+}
+
+export function postConsentToParent(consent) {
+  const targetOrigin = getParentOrigin();
   if (!targetOrigin) return;
   window.parent.postMessage({
     type: "ezcookiebanner:consent",
