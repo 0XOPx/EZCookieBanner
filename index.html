@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="A lightweight, customizable cookie consent banner you can embed on any website.">
+<title>EZCookieBanner — Privacy made simple</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c6cff'/%3E%3Cpath d='M25 51a26 26 0 1 0 50 0c-10 3-17-2-19-11-8 7-17 8-31 2z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="module" src="assets/landing.js"></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#top" aria-label="EZCookieBanner home"><span class="brand-mark">ez</span><span>EZCookieBanner</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="#how">How it works</a><a href="#preview">Preview</a><a href="#embed">EZ Embed</a><a href="#customize">Customize</a><a href="#docs">Docs</a>
+<a class="nav-github" href="https://github.com/0XOPx/EZCookieBanner" target="_blank" rel="noreferrer">GitHub ↗</a>
+</nav>
+</header>
+<main id="top">
+<section class="hero section-wrap">
+<div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-dot"></span> Lightweight · Open source · GitHub Pages</div>
+<h1>Cookie consent.<br><span class="gradient-text">Made easy.</span></h1>
+<p class="hero-lede">A clean, customizable cookie banner that you can embed on your website in minutes. No backend, no build tools, no unnecessary dependencies.</p>
+<div class="hero-actions"><a class="button button-primary" href="#embed">Build your embed <span aria-hidden="true">→</span></a><a class="button button-quiet" href="https://github.com/0XOPx/EZCookieBanner" target="_blank" rel="noreferrer">View on GitHub ↗</a></div>
+<div class="hero-proof"><span>✓ Per-site preferences</span><span>✓ Accessible controls</span><span>✓ Static hosting</span></div>
+</div>
+<div class="hero-art" aria-label="Illustration of a cookie preference card">
+<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+<div class="floating-cookie"><span class="cookie-chip chip-one"></span><span class="cookie-chip chip-two"></span><span class="cookie-chip chip-three"></span><span class="cookie-chip chip-four"></span><span class="cookie-chip chip-five"></span></div>
+<div class="mini-card"><div class="mini-card-top"><span class="mini-dot"></span><span>Privacy preferences</span><span class="mini-menu">•••</span></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-toggle-row"><span>Necessary</span><b>Always on</b></div><div class="mini-toggle-row"><span>Analytics</span><span class="mini-switch"></span></div><div class="mini-buttons"><i></i><i></i></div></div>
+</div>
+</section>
+<section id="how" class="section-wrap section-block">
+<div class="section-heading"><span class="section-kicker">GET STARTED</span><h2>Simple from the first click.</h2><p>Generate your embed, add it to your page, and let visitors choose what works for them.</p></div>
+<div class="steps-grid">
+<article class="step-card"><span class="step-number">01</span><div class="step-icon">⌘</div><h3>Set up your website</h3><p>Enter a website identifier in EZ Embed. Your unique banner URL is generated instantly.</p></article>
+<article class="step-card"><span class="step-number">02</span><div class="step-icon">▣</div><h3>Embed the banner</h3><p>Copy the iframe snippet into your page. The hosted banner handles its own interface and preferences.</p></article>
+<article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Respect each choice</h3><p>Receive consent updates with postMessage, then control optional scripts on your own website.</p></article>
+</div>
+</section>
+<section id="preview" class="section-wrap section-block preview-section">
+<div class="section-heading"><span class="section-kicker">LIVE PREVIEW</span><h2>A clearer consent experience.</h2><p>Try the real banner below. Choices are stored separately for this preview website.</p></div>
+<div class="preview-shell"><div class="preview-toolbar"><span class="window-dots"><i></i><i></i><i></i></span><span>your-website.example</span><span class="preview-live"><i></i> LIVE</span></div><iframe id="main-preview" title="Live cookie banner preview" src="cookiebanner/?websitename=ezcookiebanner-preview" loading="lazy"></iframe></div>
+</section>
+<section id="embed" class="section-wrap section-block embed-section">
+<div class="section-heading"><span class="section-kicker">EZ EMBED</span><h2>Your banner, one snippet away.</h2><p>Choose a website identifier and copy a ready-to-use iframe. The preview below loads the actual hosted banner.</p></div>
+<div class="embed-grid">
+<div class="embed-builder panel">
+<label for="website-name">Website name <span class="field-hint">A short identifier, not a full URL</span></label>
+<input id="website-name" type="text" maxlength="120" autocomplete="off" placeholder="your-website" value="your-website">
+<p id="embed-validation" class="validation-message" aria-live="polite">Use letters, numbers, dots, underscores or hyphens.</p>
+<label for="embed-url">Generated embed URL</label>
+<div class="copy-field"><input id="embed-url" type="text" readonly value="https://0xopx.github.io/EZCookieBanner/cookiebanner/?websitename=your-website"><button class="icon-copy" type="button" data-copy="embed-url" aria-label="Copy embed URL">Copy</button></div>
+<label for="embed-code">HTML iframe code</label>
+<div class="code-wrap"><pre><code id="embed-code">&lt;iframe
+  src="https://0xopx.github.io/EZCookieBanner/cookiebanner/?websitename=your-website"
+  title="Cookie preferences"
+  width="100%"
+  height="400"
+  loading="lazy"
+  style="border:0"
+&gt;&lt;/iframe&gt;</code></pre><button class="copy-code" type="button" data-copy="embed-code">Copy HTML</button></div>
+<div class="embed-note"><span>ⓘ</span><p>The website name keeps consent records separate. It does not verify ownership or authorize access.</p></div>
+</div>
+<div class="embed-preview panel"><div class="panel-heading"><div><span class="section-kicker">REAL-TIME PREVIEW</span><h3>Embedded banner</h3></div><span class="status-pill"><i></i> Connected</span></div><div class="iframe-frame"><iframe id="embed-preview" title="Generated cookie banner preview" loading="lazy"></iframe></div><div class="preview-caption"><span>Rendered from the generated URL</span><span id="preview-size">Responsive · 100%</span></div></div>
+</div>
+<div class="integration-strip"><div><span class="strip-number">01</span><p>Copy the iframe HTML.</p></div><div><span class="strip-number">02</span><p>Paste it where the banner should appear.</p></div><div><span class="strip-number">03</span><p>Listen for consent updates and manage your scripts.</p></div></div>
+</section>
+<section id="customize" class="section-wrap section-block customize-section">
+<div class="section-heading"><span class="section-kicker">MAKE IT YOURS</span><h2>Customize the experience.</h2><p>Adjust the banner's content, colors, shape and placement. Your preview updates as you edit.</p></div>
+<div class="customize-grid">
+<form id="customize-form" class="panel customize-form">
+<div class="form-section-title"><h3>Content</h3><span>01</span></div>
+<label>Banner title<input name="title" maxlength="90" value="We value your privacy"></label>
+<label>Banner description<textarea name="description" rows="3" maxlength="360">We use cookies to keep this website working, understand how it is used, and improve your experience. You can choose which optional cookies to allow.</textarea></label>
+<div class="two-fields"><label>Primary button<input name="acceptText" maxlength="32" value="Accept All"></label><label>Secondary button<input name="rejectText" maxlength="32" value="Reject All"></label></div>
+<label>Customize button<input name="customizeText" maxlength="32" value="Customize"></label>
+<label>Privacy Policy URL<input name="privacyUrl" type="url" placeholder="https://example.com/privacy"></label>
+<div class="form-section-title"><h3>Appearance</h3><span>02</span></div>
+<div class="two-fields"><label>Primary color<input name="primaryColor" type="color" value="#7665f7"></label><label>Background color<input name="backgroundColor" type="color" value="#ffffff"></label></div>
+<div class="two-fields"><label>Text color<input name="textColor" type="color" value="#202437"></label><label>Corner radius<input name="radius" type="range" min="0" max="28" value="16"><output data-output="radius">16px</output></label></div>
+<div class="two-fields"><label>Position<select name="position"><option value="bottom">Bottom</option><option value="top">Top</option></select></label><label>Layout<select name="layout"><option value="card">Card</option><option value="bar">Full-width bar</option></select></label></div>
+<label>Theme<select name="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<div class="form-actions"><button class="button button-primary" type="submit">Apply to preview</button><button class="button button-quiet" id="reset-customize" type="button">Reset defaults</button></div>
+<p id="customize-status" class="validation-message" aria-live="polite">Changes are previewed locally. Generate an embed URL with the configuration when ready.</p>
+</form>
+<div class="customize-demo panel"><div class="panel-heading"><div><span class="section-kicker">CUSTOMIZATION PREVIEW</span><h3>Preview your design</h3></div><span class="status-pill"><i></i> LIVE</span></div><div class="custom-preview-stage"><iframe id="custom-preview" title="Custom cookie banner preview" loading="lazy"></iframe></div><div class="config-output"><div><strong>Configuration URL</strong><span>Use this URL to share the current appearance.</span></div><button class="button button-small button-outline" id="copy-config-url" type="button">Copy URL</button></div><p class="fine-print">Only supported presentation settings are encoded in the URL. Do not put secrets or personal data in configuration parameters.</p></div>
+</div>
+</section>
+<section id="docs" class="section-wrap section-block docs-section">
+<div class="section-heading"><span class="section-kicker">DOCUMENTATION</span><h2>Integrate it the right way.</h2><p>The banner collects a preference. Your website is still responsible for enforcing it.</p></div>
+<div class="docs-grid">
+<article class="doc-card"><span class="doc-icon">⌁</span><h3>Listen for consent</h3><p>Listen for messages from the hosted iframe and verify the sender origin and window before using the payload.</p><pre><code>window.addEventListener("message", (event) => {
+  if (event.origin !== "https://0xopx.github.io") return;
+  if (event.source !== bannerFrame.contentWindow) return;
+  if (event.data?.type !== "ezcookiebanner:consent") return;
+
+  const { categories } = event.data;
+  if (categories.analytics) {
+    loadAnalytics();
+  }
+});</code></pre></article>
+<article class="doc-card"><span class="doc-icon">◈</span><h3>Respect consent on your site</h3><p>Do not load optional analytics, advertising, or tracking before the visitor has opted in. Missing consent is not acceptance.</p><pre><code>const consent = event.data.categories;
+
+if (consent.marketing) {
+  loadMarketingTools();
+}</code></pre></article>
+</div>
+<div class="faq-block"><div class="section-heading"><span class="section-kicker">FAQ</span><h2>Good to know.</h2></div>
+<details><summary>Does the iframe block cookies on my website automatically?</summary><p>No. Browser storage inside an iframe is separate from the parent page. Your website must listen for consent messages and decide which optional scripts and embeds to load.</p></details>
+<details><summary>Where are preferences stored?</summary><p>In the browser's local storage for the banner's origin, namespaced by website identifier. Clearing browser data removes these local preferences.</p></details>
+<details><summary>Can I use a different design for each website?</summary><p>Yes. Pass supported settings as a URL-encoded JSON object in the <code>config</code> query parameter. The Customize section generates an example URL.</p></details>
+<details><summary>Does the website identifier prove that I own a domain?</summary><p>No. It only separates preference keys. It is not an authentication or authorization mechanism.</p></details>
+<details><summary>Is this a legal compliance guarantee?</summary><p>No. EZCookieBanner is a technical preference interface, not legal advice or a compliance certification. Configure your consent workflow to meet the rules that apply to your website.</p></details>
+</div>
+</section>
+<section class="closing-cta section-wrap"><div><span class="section-kicker">OPEN SOURCE</span><h2>Small banner. Clear choices.</h2><p>Explore the code, report an issue, or help improve EZCookieBanner.</p></div><a class="button button-primary" href="https://github.com/0XOPx/EZCookieBanner" target="_blank" rel="noreferrer">Explore the repository ↗</a></section>
+</main>
+<footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark">ez</span><span>EZCookieBanner</span></a><p>Lightweight cookie consent, hosted on GitHub Pages.</p><div><a href="https://github.com/0XOPx/EZCookieBanner" target="_blank" rel="noreferrer">GitHub repository ↗</a><span>Made by OXOP</span></div><small>© <span id="year"></span> EZCookieBanner. Open source software.</small></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
