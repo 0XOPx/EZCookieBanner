@@ -1,5 +1,5 @@
 import { readConfig } from "./config.js";
-import { CATEGORIES, createConsent, normalizeWebsiteId, readConsent, saveConsent, postConsentToParent } from "./consent.js";
+import { CATEGORIES, createConsent, normalizeWebsiteId, readConsent, saveConsent, postConsentToParent, getParentOrigin } from "./consent.js";
 
 const root = document.querySelector("#banner-root");
 const params = new URLSearchParams(window.location.search);
@@ -16,6 +16,7 @@ function applyAppearance() {
   document.documentElement.style.setProperty("--banner-text", config.textColor);
   document.documentElement.style.setProperty("--banner-radius", config.radius + "px");
   document.body.dataset.position = config.position;
+  document.body.dataset.theme = config.theme;
   document.body.dataset.layout = config.layout;
 }
 
@@ -144,7 +145,7 @@ if (!websiteId) {
 }
 
 window.addEventListener("message", event => {
-  if (event.source !== window.parent || event.origin !== window.location.origin) return;
+  if (event.source !== window.parent || !getParentOrigin() || event.origin !== getParentOrigin()) return;
   if (event.data?.type !== "ezcookiebanner:request-consent") return;
   if (saved) postConsentToParent(saved);
 });
