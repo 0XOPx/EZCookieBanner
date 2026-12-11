@@ -31,7 +31,7 @@ function currentConfig() {
 function updateEmbed() {
   const name = websiteInput.value.trim();
   if (!name || !validWebsiteName(name)) {
-    validation.textContent = name ? "Use 1–120 letters, numbers, dots, underscores or hyphens." : "Enter a website name to generate an embed.";
+    validation.textContent = name ? "Use 1–120 characters and avoid control characters." : "Enter a website name to generate an embed.";
     validation.classList.add("error");
     embedUrl.value = "";
     embedCode.textContent = "Enter a valid website name to generate the iframe HTML.";
